@@ -7,5 +7,29 @@
     "series": "A Treatise of Miscellany Questions, ch. 20",
     "description": "Gillespie's defence of \"good and necessary consequence\": that what follows necessarily from Scripture binds as truly as what it says outright. Original 1649 text, with the Latin translated and a summary of his six arguments.",
     "added": "2026-12-07"
+  },
+  {
+    "title": "Select Sweet Works",
+    "author": "William Bates",
+    "year": "1678–1699",
+    "description": "Eleven works of William Bates in the order he published them, from the funeral sermon for Manton to Spiritual Perfection and On Divine Meditation, with a short life. Spelling modernised.",
+    "added": "2026-12-07",
+    "slug": "bates-select-sweet-works"
+  },
+  {
+    "title": "Sacramental Meditations and Advices",
+    "author": "John Willison",
+    "year": "1816 ed.",
+    "description": "Meditations and advices for communicants, to prepare the heart for the Lord’s Supper, with a short Christian directory and Scripture songs. Philadelphia edition of 1816.",
+    "added": "2026-12-07",
+    "slug": "willison-sacramental-meditations"
+  },
+  {
+    "title": "Christ the Ornament of True Saints",
+    "author": "Jonathan Edwards",
+    "year": "1737",
+    "description": "Sermon 438 on Jeremiah 2:32, transcribed by us from Edwards’s manuscript at the Beinecke Library. A working transcription: [?] marks words not yet read with confidence.",
+    "added": "2026-12-07",
+    "slug": "edwards-christ-the-ornament"
   }
 ]
