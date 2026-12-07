@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reader · The Puritan Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/epub.min.js"></script>
+</head>
+<body class="reader-body">
+<div class="bar">
+  <a href="./">‹ Library</a>
+  <button id="tocBtn">Contents</button>
+  <span class="title" id="title">Loading…</span>
+  <button id="smaller" aria-label="Smaller text">A−</button>
+  <button id="larger" aria-label="Larger text">A+</button>
+</div>
+<nav id="toc"></nav>
+<div id="viewer"><p id="status">Opening book…</p></div>
+<div class="nav">
+  <button id="prev">‹ Prev</button>
+  <button id="next">Next ›</button>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const slug = (params.get('book') || '').replace(/[^a-z0-9-]/gi, '');
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+
+if (!slug) {
+  document.getElementById('status').textContent = 'No book chosen.';
+} else {
+  fetch('books.json').then(r => r.json()).then(list => {
+    const b = list.find(x => x.slug === slug);
+    if (b) { document.getElementById('title').textContent = b.title; document.title = b.title + ' · The Puritan Library'; }
+  }).catch(() => {});
+
+  const book = ePub('books/' + slug + '/book.epub');
+  document.getElementById('viewer').innerHTML = '';
+  const rendition = book.renderTo('viewer', { width: '100%', height: '100%', flow: 'paginated', spread: 'none' });
+  rendition.themes.default({
+    body: { 'font-family': '"Crimson Text", Georgia, serif !important', 'color': '#222', 'background': '#f4eee1', 'padding': '0 4% !important' },
+    'a': { 'color': '#7a5a1c' }
+  });
+  let size = parseInt(store.get('fontsize') || '110', 10);
+  rendition.themes.fontSize(size + '%');
+
+  const posKey = 'pos:' + slug;
+  rendition.display(store.get(posKey) || undefined);
+  rendition.on('relocated', loc => store.set(posKey, loc.start.cfi));
+
+  book.loaded.navigation.then(nav => {
+    const toc = document.getElementById('toc');
+    nav.toc.forEach(item => {
+      const a = document.createElement('a');
+      a.textContent = item.label.trim();
+      a.href = '#';
+      a.onclick = e => { e.preventDefault(); rendition.display(item.href); toc.classList.remove('open'); };
+      toc.appendChild(a);
+    });
+  });
+
+  document.getElementById('prev').onclick = () => rendition.prev();
+  document.getElementById('next').onclick = () => rendition.next();
+  document.getElementById('tocBtn').onclick = () => document.getElementById('toc').classList.toggle('open');
+  document.getElementById('smaller').onclick = () => { size = Math.max(80, size - 10); rendition.themes.fontSize(size + '%'); store.set('fontsize', size); };
+  document.getElementById('larger').onclick = () => { size = Math.min(180, size + 10); rendition.themes.fontSize(size + '%'); store.set('fontsize', size); };
+  document.addEventListener('keyup', e => { if (e.key === 'ArrowLeft') rendition.prev(); if (e.key === 'ArrowRight') rendition.next(); });
+  rendition.on('keyup', e => { if (e.key === 'ArrowLeft') rendition.prev(); if (e.key === 'ArrowRight') rendition.next(); });
+  // swipe
+  let x0 = null;
+  rendition.on('touchstart', e => { x0 = e.changedTouches[0].screenX; });
+  rendition.on('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].screenX - x0;
+    if (Math.abs(dx) > 50) dx < 0 ? rendition.next() : rendition.prev();
+    x0 = null;
+  });
+}
+</script>
+</body>
+</html>
