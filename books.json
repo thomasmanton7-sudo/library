@@ -1,14 +1,5 @@
 [
   {
-    "slug": "gillespie-necessary-consequences",
-    "title": "Of Necessary Consequences from Scripture",
-    "author": "George Gillespie",
-    "year": "1649",
-    "series": "A Treatise of Miscellany Questions, ch. 20",
-    "description": "Gillespie's defence of \"good and necessary consequence\": that what follows necessarily from Scripture binds as truly as what it says outright. Original 1649 text, with the Latin translated and a summary of his six arguments.",
-    "added": "2026-12-07"
-  },
-  {
     "title": "Select Sweet Works",
     "author": "William Bates",
     "year": "1678–1699",
@@ -31,5 +22,38 @@
     "description": "Sermon 438 on Jeremiah 2:32, transcribed by us from Edwards’s manuscript at the Beinecke Library. A working transcription: [?] marks words not yet read with confidence.",
     "added": "2026-12-07",
     "slug": "edwards-christ-the-ornament"
+  },
+  {
+    "title": "Influences of the Life of Grace",
+    "author": "Samuel Rutherford",
+    "year": "1659",
+    "description": "A practical treatise on the way, manner and means of receiving quickening influences from Christ, the resurrection and the life. Spelling modernised.",
+    "added": "2026-12-07",
+    "slug": "rutherford-influences-of-grace"
+  },
+  {
+    "title": "The Great Assize, or Day of Jubilee",
+    "author": "Samuel Smith",
+    "year": "1617",
+    "description": "Four sermons on Revelation 20 on the Last Judgement, among the most reprinted devotional books of the 17th century, with two sermons on the Song of Songs. Spelling modernised.",
+    "added": "2026-12-07",
+    "slug": "smith-great-assize"
+  },
+  {
+    "title": "Holy Meditation",
+    "author": "Thomas Manton",
+    "year": "1693",
+    "description": "Ten sermons on Genesis 24:63: what meditation is, its helps and hindrances, and five great objects to meditate on, with four sermons on Titus 2:13. Spelling modernised.",
+    "added": "2026-12-07",
+    "slug": "manton-holy-meditation"
+  },
+  {
+    "title": "Of Necessary Consequences from Scripture",
+    "author": "George Gillespie",
+    "year": "1649",
+    "series": "A Treatise of Miscellany Questions, ch. 20",
+    "description": "Gillespie’s defence of good and necessary consequence: what follows necessarily from Scripture binds as truly as what it says outright. Latin translated, with a summary of his six arguments. Spelling modernised.",
+    "added": "2026-12-07",
+    "slug": "gillespie-necessary-consequences"
   }
 ]
