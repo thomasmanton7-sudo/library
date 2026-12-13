@@ -55,5 +55,13 @@
     "description": "Gillespie’s defence of good and necessary consequence: what follows necessarily from Scripture binds as truly as what it says outright. Latin translated, with a summary of his six arguments. Spelling modernised.",
     "added": "2026-12-07",
     "slug": "gillespie-necessary-consequences"
+  },
+  {
+    "title": "Medulla Theologiæ, or The Marrow of Divinity",
+    "author": "Samuel Clarke",
+    "year": "1659",
+    "description": "Forty-three chapters of questions and cases of conscience, Abstinence to Conscience, gathered from Gouge, Perkins, Downame, Sibbes, Thomas Taylor and other English divines, with a list of Clarke’s sources. Spelling modernised.",
+    "added": "2026-12-13",
+    "slug": "clarke-medulla-theologiae"
   }
 ]
